@@ -1,3 +1,7 @@
+# 1.1.67 Spatial casebook study
+
+Compare the same fictional seat map at desktop and phone widths. The revised study keeps the selected seat visible while keyboard focus moves, and places the inspector beside the wide map or below the narrow map. The offline casebook includes original and revised studies and captures in White and Gray 100.
+
 # 1.1.66 Review seat moves with taps and keyboard
 
 The spatial review guide now tests single-pointer alternatives for authored drag operations. It walks through moving B-12 to Window with taps alone and with the keyboard from the same starting layout. A paired guidance case asks reviewers to identify the map where drag and keyboard work but taps leave the seat in place.

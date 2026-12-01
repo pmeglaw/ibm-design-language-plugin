@@ -1,6 +1,6 @@
 # Visual casebook
 
-Five author-created composition studies connect design choices to a task, a cost and an alternative. Use them to examine judgment; they are not official IBM exemplars, copy-ready product implementations or evidence that this skill improves model performance.
+Six author-created composition studies connect design choices to a task, a cost and an alternative. Use them to examine judgment; they are not official IBM exemplars, copy-ready product implementations or evidence that this skill improves model performance.
 
 ## Select one relevant case
 
@@ -11,8 +11,9 @@ Five author-created composition studies connect design choices to a task, a cost
 | [Dashboard](casebook/dashboard.md) | Actionable exception, comparable scale, supporting context |
 | [Settings](casebook/settings.md) | Workspace scope, required values, coherent save model |
 | [Expressive page](casebook/expressive.md) | Arrival typography, explanatory diagram, next action |
+| [Spatial workspace](casebook/spatial.md) | Seat selection, keyboard focus and responsive inspector placement |
 
-Read the matching case and inspect its images when visual composition matters. Do not load all five for a narrow component or API question.
+Read the matching case and inspect its images when visual composition matters. Do not load all six for a narrow component or API question.
 
 ## Apply the lesson
 
@@ -26,10 +27,10 @@ The original versions deliberately expose composition problems. Several changes 
 
 ## Files and scope
 
-- [Offline comparison viewer](../assets/casebook/index.html): five studies, White/Gray 100 and desktop/mobile capture selectors; image and static-study links.
-- [Structured annotations](../assets/casebook/cases.json): 15 decisions with tradeoffs, alternatives and five transfer exercises.
-- assets/casebook/studies/: ten static HTML compositions.
-- assets/casebook/screens/: 40 browser-rendered PNGs, 1440px and 390px wide, before/after in both themes.
+- [Offline comparison viewer](../assets/casebook/index.html): six studies, White/Gray 100 and desktop/mobile capture selectors; image and static-study links.
+- [Structured annotations](../assets/casebook/cases.json): 18 decisions with tradeoffs, alternatives and six transfer exercises.
+- assets/casebook/studies/: twelve HTML compositions, including a selectable seat map.
+- assets/casebook/screens/: 48 browser-rendered PNGs, 1440px and 390px wide, before/after in both themes.
 - [Font provenance](../assets/casebook/font-sources.json) and [SIL Open Font License](../assets/casebook/fonts/license.txt): two bundled IBM Plex Sans weights from the pinned official IBM repository.
 
 The viewer works locally without a server or external runtime requests. Open index.html in a browser; select a study, theme and capture size. PNGs are illustrative snapshots. The linked HTML exposes responsive composition, including the table's own scroll region.

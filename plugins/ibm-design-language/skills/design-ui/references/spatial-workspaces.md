@@ -5,6 +5,8 @@ These are design heuristics distilled from the supplied prototypes and shell
 comparisons, not new Carbon component APIs. Approved product geometry, status
 semantics and editing contracts take precedence.
 
+For a wide and narrow comparison of selection, focus and inspector placement, open the [spatial casebook study](casebook/spatial.md).
+
 ## Begin with the task and preserve the space
 
 For a viewer, the primary task may be finding a person or location. For an editor,

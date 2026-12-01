@@ -15,7 +15,7 @@ node --test tests/casebook/renderer.test.cjs
 ```
 
 `CASEBOOK_TEST_DEPS` can point at another directory with the same pinned
-Playwright installation. Tests cover all 20 supported study/theme/size states,
-image loading, content and links, invalid selections, literal hostile text,
+Playwright installation. Tests cover all 24 supported study/theme/size states,
+the spatial study’s keyboard selection and responsive inspector placement, image loading, content and links, invalid selections, literal hostile text,
 URL scheme rejection and recovery. Hostile DOM/data mutations are preventive
 hardening probes, not evidence of an external attacker input in this viewer.

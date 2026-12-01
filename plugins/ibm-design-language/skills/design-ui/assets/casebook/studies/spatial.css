@@ -1,0 +1,60 @@
+.plan-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(220px, 26%);
+  position: relative;
+  align-items: start;
+}
+.floor, .inspector { border: 1px solid var(--cb-border); }
+.floor h2, .inspector { padding: 16px 20px; }
+.floor h2 { border-bottom: 1px solid var(--cb-border); }
+.floorplate {
+  margin: 24px;
+  padding: 20px clamp(12px, 4vw, 64px);
+  border: 3px solid var(--cb-strong);
+  background: var(--cb-layer);
+  display: grid;
+  gap: 20px;
+}
+.windows {
+  border-top: 4px double var(--cb-link);
+  padding-top: 8px;
+  color: var(--cb-secondary);
+}
+.desks {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(12px, 4vw, 56px);
+}
+.desks button {
+  min-height: 56px;
+  position: relative;
+  background: var(--cb-raised);
+  color: var(--cb-text);
+  border: 1px solid var(--cb-strong);
+  border-bottom-width: 4px;
+  font-weight: 600;
+}
+.after .desks [aria-pressed=true] {
+  border-color: var(--cb-link);
+  background: var(--cb-highlight);
+}
+.after .desks [aria-pressed=true]::before { content: "✓" / ""; margin-inline-end: 4px; }
+.aisle { border-block: 1px dashed var(--cb-strong); text-align: center; padding: 6px; }
+.inspector { padding-block-end: 24px; background: var(--cb-raised); }
+.inspector h2 { margin: 8px 0 20px; font-size: 26px; }
+.inspector dl { margin: 0; }
+.inspector dt { font-size: 12px; color: var(--cb-secondary); }
+.inspector dd { margin: 2px 0 12px; }
+.before .plan-layout { display: block; }
+.before .inspector { position: absolute; top: 96px; right: 8%; width: min(46%, 330px); }
+.before .desks [aria-pressed=true], .before .desks button:focus-visible {
+  background: var(--cb-highlight);
+  border-color: var(--cb-link);
+}
+@media (max-width: 700px) {
+  .plan-layout { grid-template-columns: minmax(0, 1fr); }
+  .floorplate { margin: 12px; padding: 12px; gap: 12px; }
+  .floor h2, .inspector { padding: 12px 16px; }
+  .inspector h2 { margin: 4px 0 12px; }
+  .before .inspector { top: 96px; right: 4%; }
+}
