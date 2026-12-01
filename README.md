@@ -2,11 +2,11 @@
 
 An independently maintained Codex plugin for designing, implementing, and reviewing interfaces with IBM Design Language and Carbon. It provides reusable workflows, source-linked references, visual benchmarks, examples, and checking tools. It is not an official IBM product.
 
-The current published package is **1.1.66**. [Source](https://github.com/pmeglaw/ibm-design-language-plugin) · [Release](https://github.com/pmeglaw/ibm-design-language-plugin/releases/tag/v1.1.66) · [Install](docs/INSTALLATION.md)
+The current published package is **1.1.67**. [Source](https://github.com/pmeglaw/ibm-design-language-plugin) · [Release](https://github.com/pmeglaw/ibm-design-language-plugin/releases/tag/v1.1.67) · [Install](docs/INSTALLATION.md)
 
-The working source is **1.1.67, an unpublished release candidate**. The casebook adds a responsive seat-map study. Published **1.1.66** was released from commit `ad39e992e82645c34ea1dae0ed52176f5b7ccb71`.
+The working package matches published **1.1.67**, released from commit `3a4e4acf465107f3e73063464fe6e130952f5f6b`. The casebook includes a wide and narrow seat-map study of selection, focus and inspector placement.
 
-All four downloaded assets match the frozen release. The private account plugin is installed and enabled, all 182 files match, and Codex discovered its four skills in 0.898 seconds. See the [publication](docs/RELEASE-1.1.66-PUBLICATION-2026-12-01.md) and [installation](docs/INSTALLATION-1.1.66-VERIFICATION-2026-12-01.md) receipts.
+All four downloaded assets match the frozen release. The private account plugin is installed and enabled, all 195 files match, and Codex discovered its four skills in 0.654 seconds. See the [publication](docs/RELEASE-1.1.67-PUBLICATION-2026-12-01.md) and [installation](docs/INSTALLATION-1.1.67-VERIFICATION-2026-12-01.md) receipts.
 
 ## Install
 
@@ -17,7 +17,7 @@ Install the plugin using [first-time installation](docs/INSTALLATION.md), then o
 The published package installs in Claude Code through the repository's `.claude-plugin/marketplace.json` catalog. The command below pins the immutable published release tag verified in [Installation](docs/INSTALLATION.md). The catalog loads `plugins/ibm-design-language/` from that release, not a newer unpublished source branch:
 
 ```text
-/plugin marketplace add pmeglaw/ibm-design-language-plugin#v1.1.66
+/plugin marketplace add pmeglaw/ibm-design-language-plugin#v1.1.67
 /plugin install ibm-design-language@jp-personal
 ```
 
@@ -89,7 +89,7 @@ Preserve exact bytes through `.gitattributes`; do not normalize frozen plugin or
 
 ## Repository contents
 
-- `plugins/ibm-design-language/`: the unpublished 1.1.67 working source, with its candidate archive in `releases/1.1.67/` and published archive in `releases/1.1.66/`.
+- `plugins/ibm-design-language/`: the published 1.1.67 package source, with its frozen archive in `releases/1.1.67/`.
 - `.agents/plugins/marketplace.json`: repository marketplace catalog named `jp-personal`; paths resolve from the repository root.
 - `.claude-plugin/marketplace.json`: Claude Code catalog for the same package, also named `jp-personal`.
 - `docs/`: companion installation, recovery, maintenance, history, and prompt documentation, outside the plugin release ZIP.
