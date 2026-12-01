@@ -25,3 +25,12 @@ Thirteen checks. The driver sends real keys.
 - At 320px, and again in right-to-left, every operable control stays inside the frame. English stays `lang="en"`.
 
 Corrected is 13 of 13 on White and on Gray 100. Missed is 0 of 13, and every check id fails.
+
+## Spatial move regression
+
+Run `npm test -- spatial-move.spec.ts` to exercise the synthetic seat map at
+`/spatial-move.html`. Both variants start each trial with B-12 at Aisle and
+A-01 at Door. The test compares the rendered seat locations after a drag,
+keyboard-only movement and taps alone. The missed variant supports drag and
+keyboard movement. The corrected variant also lets a user tap B-12, Move and
+Window. Each test attaches its observed placements and review findings as JSON.
