@@ -159,6 +159,10 @@ svg { display: block; fill: currentColor; flex: none; }
   width: var(--cds-size-lg); height: var(--cds-size-lg); color: var(--cds-icon-primary);
   transition: background var(--cds-duration-fast-02) var(--cds-ease-productive-standard);
 }
+/* Compact variants reset min-width above. Honor an explicit touch target. */
+.cds-btn--icon.cds-touch-target, .cds-btn--ghost.cds-touch-target {
+  min-inline-size: var(--cds-touch-target-min);
+}
 .cds-btn--icon svg { position: static; }
 .cds-btn--icon:hover { background: var(--cds-layer-hover-01); }
 .cds-btn--icon.cds-btn--md { width: var(--cds-size-md); }

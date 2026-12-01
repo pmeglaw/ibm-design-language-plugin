@@ -549,15 +549,12 @@
   outline-offset: calc(-1 * var(--cds-spacing-01));
 }
 
-/* Touch clearance without growing the visual icon. */
+/* Reserve the hit area in layout so adjacent controls own their visible edges. */
 .cds-touch-target {
   position: relative;
-}
-.cds-touch-target::after {
-  content: "";
-  position: absolute;
-  inset: 50% auto auto 50%;
-  inline-size: var(--cds-touch-target-min);
-  block-size: var(--cds-touch-target-min);
-  transform: translate(-50%, -50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: var(--cds-touch-target-min);
+  min-block-size: var(--cds-touch-target-min);
 }
