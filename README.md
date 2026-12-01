@@ -4,7 +4,7 @@ An independently maintained Codex plugin for designing, implementing, and review
 
 The current published package is **1.1.67**. [Source](https://github.com/pmeglaw/ibm-design-language-plugin) · [Release](https://github.com/pmeglaw/ibm-design-language-plugin/releases/tag/v1.1.67) · [Install](docs/INSTALLATION.md)
 
-The working package matches published **1.1.67**, released from commit `3a4e4acf465107f3e73063464fe6e130952f5f6b`. The casebook includes a wide and narrow seat-map study of selection, focus and inspector placement.
+The working source is **1.1.68, an unpublished release candidate**. The shell recipe identifies the release fixture’s locked versions. Published **1.1.67** was released from commit `3a4e4acf465107f3e73063464fe6e130952f5f6b`.
 
 All four downloaded assets match the frozen release. The private account plugin is installed and enabled, all 195 files match, and Codex discovered its four skills in 0.654 seconds. See the [publication](docs/RELEASE-1.1.67-PUBLICATION-2026-12-01.md) and [installation](docs/INSTALLATION-1.1.67-VERIFICATION-2026-12-01.md) receipts.
 
@@ -89,7 +89,7 @@ Preserve exact bytes through `.gitattributes`; do not normalize frozen plugin or
 
 ## Repository contents
 
-- `plugins/ibm-design-language/`: the published 1.1.67 package source, with its frozen archive in `releases/1.1.67/`.
+- `plugins/ibm-design-language/`: the unpublished 1.1.68 working source, with its candidate archive in `releases/1.1.68/` and published archive in `releases/1.1.67/`.
 - `.agents/plugins/marketplace.json`: repository marketplace catalog named `jp-personal`; paths resolve from the repository root.
 - `.claude-plugin/marketplace.json`: Claude Code catalog for the same package, also named `jp-personal`.
 - `docs/`: companion installation, recovery, maintenance, history, and prompt documentation, outside the plugin release ZIP.

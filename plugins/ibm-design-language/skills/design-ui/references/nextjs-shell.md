@@ -8,11 +8,13 @@ not an authentication system or an application scaffold.
 
 ## Framework and package contract
 
-Target checked for this recipe: Next.js 16.3.6, React 19.3.0,
+The repository’s release fixture in `tests/nextjs-shell` pins Next.js 16.4.5, React 19.3.0,
 `@carbon/react` 1.117.0, `@carbon/styles` 1.116.0, and
-`@carbon/icons-react` 11.89.0. Recheck peer dependencies,
-exports and behavior for the consuming application's versions. The example uses
-the default `cds` prefix; adapt its scoped styles if the application changes it.
+`@carbon/icons-react` 11.89.0. Use the [fixture lockfile](https://github.com/pmeglaw/ibm-design-language-plugin/blob/v1.1.68/tests/nextjs-shell/package-lock.json) to reproduce the shell checks.
+
+The original recipe was checked with Next.js 16.3.6. For a consuming application,
+check the peer dependencies, exports and behavior of its installed versions.
+The example uses the default `cds` prefix. Adapt its scoped styles if the application changes it.
 
 Keep the root layout a Server Component. Import Carbon's component styles once,
 then the composition stylesheet. Pass route content through the client shell's
