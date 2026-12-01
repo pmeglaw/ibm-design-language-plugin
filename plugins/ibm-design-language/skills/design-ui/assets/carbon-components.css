@@ -143,14 +143,14 @@ svg { display: block; fill: currentColor; flex: none; }
 .cds-btn--secondary:hover { background: var(--cds-button-secondary-hover); }
 .cds-btn--secondary:active { background: var(--cds-button-secondary-active); }
 .cds-btn--tertiary { color: var(--cds-button-tertiary); box-shadow: inset 0 0 0 1px var(--cds-button-tertiary); }
-.cds-btn--tertiary:hover { background: var(--cds-button-tertiary-hover); color: var(--cds-text-on-color); }
+.cds-btn--tertiary:hover { background: var(--cds-button-tertiary-hover); color: var(--cds-text-inverse); }
 .cds-btn--ghost { color: var(--cds-link-primary); min-width: 0; padding-right: var(--cds-spacing-05); gap: var(--cds-spacing-03); }
 .cds-btn--ghost svg { position: static; }
 .cds-btn--ghost:hover { background: var(--cds-layer-hover-01); color: var(--cds-link-primary-hover); }  /* hover text steps to blue 70: blue 60 on the hover surface is 4.08:1 */
 .cds-btn--danger { background: var(--cds-button-danger-primary); color: var(--cds-text-on-color); }
 .cds-btn--danger:hover { background: var(--cds-button-danger-hover); }
 .cds-btn--danger:active { background: var(--cds-button-danger-active); }
-.cds-btn--danger-ghost { color: var(--cds-button-danger-primary); }
+.cds-btn--danger-ghost { color: var(--cds-button-danger-secondary); }
 .cds-btn--danger-ghost:hover { background: var(--cds-button-danger-primary); color: var(--cds-text-on-color); }
 .cds-btn:disabled, .cds-btn[aria-disabled="true"] { background: var(--cds-button-disabled); color: var(--cds-text-disabled); box-shadow: none; cursor: not-allowed; }
 /* Icon-only: 16px glyph, target padded to the container height. Always aria-label it. */

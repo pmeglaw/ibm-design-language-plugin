@@ -176,6 +176,7 @@
   --cds-button-tertiary-hover:  #0050e6;
   --cds-button-tertiary-active: #002d9c;
   --cds-button-danger-primary:  #da1e28;
+  --cds-button-danger-secondary: #da1e28;
   --cds-button-danger-hover:    #b81922;
   --cds-button-danger-active:   #750e13;
   --cds-button-disabled:        #c6c6c6;
@@ -281,6 +282,7 @@
     --cds-button-tertiary-hover:  #f4f4f4;
     --cds-button-tertiary-active: #c6c6c6;
     --cds-button-danger-primary:  #da1e28;
+    --cds-button-danger-secondary: #fa4d56;
     --cds-button-danger-hover:    #b81922;
     --cds-button-danger-active:   #750e13;
     --cds-button-disabled:        rgba(244,244,244,.25);
@@ -385,6 +387,7 @@
   --cds-button-tertiary-hover:  #f4f4f4;
   --cds-button-tertiary-active: #c6c6c6;
   --cds-button-danger-primary:  #da1e28;
+  --cds-button-danger-secondary: #fa4d56;
   --cds-button-danger-hover:    #b81922;
   --cds-button-danger-active:   #750e13;
   --cds-button-disabled:        rgba(244,244,244,.25);
