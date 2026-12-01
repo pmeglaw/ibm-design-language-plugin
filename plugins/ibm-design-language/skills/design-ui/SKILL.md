@@ -52,7 +52,7 @@ Read only the rows that apply. Each reference states its own sources, versions a
 | **Workflow and judgment** | |
 | [Senior workflow](references/senior-workflow.md) | Screen and flow design, density by region, design judgment |
 | [Taste](references/taste.md) | Critique rubric and cross-view consistency |
-| [Visual casebook](references/visual-casebook.md) | Annotated before/after table, form, dashboard, settings and expressive studies |
+| [Visual casebook](references/visual-casebook.md) | Annotated before/after table, form, dashboard, settings, expressive and spatial workspace studies |
 | [Design engineering](references/design-engineering.md) | Browser behavior, interruption/recovery, implementation polish, authored-color source review |
 | [Practical implementation review](references/practical-implementation-review.md) | Runnable destinations/actions, async lifecycle and focus, scrolling, nested narrow/RTL sizing, fonts |
 | [Release gates](references/release-gates.md) | Header/table/search/form benchmarks, geometry and keyboard acceptance checks, evidence limits |

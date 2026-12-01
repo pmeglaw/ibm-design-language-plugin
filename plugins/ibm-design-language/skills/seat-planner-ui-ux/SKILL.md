@@ -21,6 +21,8 @@ Before declaring project evidence unavailable, inspect the supplied tool/resourc
 
 **Required companion skills:** use `design-ui` from this same IBM plugin, and `review-product-experience` for flow or cross-view reviews. Follow their relevant references and release-gate criteria. Never mix duplicate plugin copies or claim guidance was read when it was unavailable.
 
+For a visual comparison of map focus, selection and inspector placement, use the [fictional seat-map study](../design-ui/references/casebook/spatial.md).
+
 ## Execute the run
 
 1. **Frame.** Identify the person, task, requested surfaces, authorized mode, current commit, and observable success. Resolve discoverable facts by inspection. For a whole-app run, inventory existing routes and roles first; prioritize staff find/inspect and admin plan/review flows without pretending every state was inspected.

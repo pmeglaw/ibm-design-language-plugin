@@ -186,5 +186,41 @@ window.CASEBOOK = [
     ],
     "exercise": "Adapt this arrival region for a returning signed-in user. Keep the visual identity while prioritizing continuation of their work.",
     "scope": "Author-created static composition study with fictional content. Local craft judgment; not an official IBM exemplar or a model-evaluation result."
+  },
+  {
+    "id": "spatial",
+    "title": "Keep the inspected seat in view",
+    "type": "Spatial workspace",
+    "task": "Inspect B-12 while moving keyboard focus to the neighboring seat, B-13.",
+    "before": "A floating inspector covers part of the window row. Both window seats take on a similar fill as focus moves.",
+    "after": "The checked seat stays selected as the focus outline moves. The inspector has its own space beside or below the map.",
+    "annotations": [
+      {
+        "title": "Give the floor plan a boundary",
+        "why": "The windows, entrance and central aisle stay in the same order at both widths. The inspector sits outside that boundary, leaving both window seats visible.",
+        "tradeoff": "A reserved side panel takes width away from the plan.",
+        "alternative": "On a large plan, offer a collapsible panel and preserve the map position when it closes."
+      },
+      {
+        "title": "Distinguish selection from keyboard focus",
+        "why": "B-12 keeps its check mark while the outline moves to B-13. The inspector continues to describe B-12 until B-13 is activated.",
+        "tradeoff": "A check occupies space inside a compact marker.",
+        "alternative": "With dense geometry, use an adjacent selected label and test it against nearby markers."
+      },
+      {
+        "title": "Keep details attached to the selected seat",
+        "why": "The inspector repeats the seat ID and position. On a phone it follows the map in reading order, leaving the window row exposed.",
+        "tradeoff": "A longer inspector can put details below the fold.",
+        "alternative": "For a detail-heavy task, use a separate view with a return action that restores the seat and map position."
+      }
+    ],
+    "sources": [
+      [
+        "W3C focus visible",
+        "https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html"
+      ]
+    ],
+    "exercise": "Add two more window seats and a long position label. Where can the inspector go at 320px while the selected seat and its neighbor remain visible?",
+    "scope": "Author-created study of a fictional floor. The seat controls demonstrate inspection only."
   }
 ];

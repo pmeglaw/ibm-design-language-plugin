@@ -6,7 +6,7 @@
   const theme = document.getElementById('theme');
   const width = document.getElementById('width');
   const content = document.getElementById('content');
-  const caseIds = ['table', 'form', 'dashboard', 'settings', 'expressive'];
+  const caseIds = ['table', 'form', 'dashboard', 'settings', 'expressive', 'spatial'];
   const themes = ['white', 'g100'];
   const widths = ['desktop', 'mobile'];
 

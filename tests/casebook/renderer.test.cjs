@@ -5,7 +5,7 @@ const path = require('node:path');
 const { pathToFileURL } = require('node:url');
 const deps = process.env.CASEBOOK_TEST_DEPS || path.resolve(__dirname, '../../.verification/nextjs-shell');
 const { chromium } = require(require.resolve('playwright', { paths: [deps] }));
-const assets = path.resolve(__dirname, '../../plugins/ibm-design-language/skills/design-ui/assets/casebook');
+const assets = process.env.CASEBOOK_ASSETS || path.resolve(__dirname, '../../plugins/ibm-design-language/skills/design-ui/assets/casebook');
 const cases = JSON.parse(fs.readFileSync(path.join(assets, 'cases.json'), 'utf8'));
 let browser;
 before(async () => { browser = await chromium.launch(); });
@@ -92,5 +92,46 @@ test('rejects traversal IDs and encoded invalid values without silently defaulti
     }, value);
     assert.equal(await page.locator('#content [role=alert]').count(), 1);
     assert.equal(await page.locator('#content a, #content img').count(), 0);
+  }
+});
+
+test('spatial study keeps the inspected seat visible as keyboard focus moves', async t => {
+  const page = await viewer(t);
+  assert.equal(await page.locator('#case option[value="spatial"]').count(), 1,
+    'The offline viewer must offer the spatial workspace study');
+  await page.selectOption('#case', 'spatial');
+  const study = await page.getByRole('link', { name: 'Open revised study' }).getAttribute('href');
+  for (const width of [1440, 390, 320]) {
+    await page.setViewportSize({ width, height: width === 1440 ? 900 : 844 });
+    await page.goto(new URL(study, pathToFileURL(path.join(assets, 'index.html'))).href);
+    const map = page.getByRole('region', { name: 'Floor map' });
+    const inspector = page.getByRole('complementary', { name: 'Seat details' });
+    const selected = map.getByRole('button', { name: 'B-12', exact: true });
+    const next = map.getByRole('button', { name: 'B-13', exact: true });
+    await page.keyboard.press('Tab');
+    assert.ok(await selected.evaluate(el => el === document.activeElement));
+    await page.keyboard.press('Tab');
+    assert.ok(await next.evaluate(el => el.matches(':focus-visible') && getComputedStyle(el).outlineStyle !== 'none'));
+    assert.equal(await selected.getAttribute('aria-pressed'), 'true');
+    assert.equal(await next.getAttribute('aria-pressed'), 'false');
+    assert.equal(await inspector.getByRole('heading').textContent(), 'Seat B-12');
+    for (const seat of [selected, next]) {
+      assert.ok(await seat.evaluate(el => {
+        const box = el.getBoundingClientRect();
+        return el.contains(document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2));
+      }), 'Both seats must remain exposed');
+    }
+    const floor = await map.boundingBox();
+    const details = await inspector.boundingBox();
+    if (width === 1440) {
+      assert.ok(details.x >= floor.x + floor.width && details.y === floor.y, 'Inspector beside the map');
+    } else {
+      assert.ok(details.y >= floor.y + floor.height, 'Inspector below the map');
+    }
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    await page.keyboard.press('Enter');
+    assert.equal(await inspector.getByRole('heading').textContent(), 'Seat B-13');
+    assert.equal(await selected.getAttribute('aria-pressed'), 'false');
+    assert.equal(await next.getAttribute('aria-pressed'), 'true');
   }
 });

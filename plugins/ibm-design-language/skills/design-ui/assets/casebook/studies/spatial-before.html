@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en" data-theme="white">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Seat map · original composition</title>
+  <link rel="stylesheet" href="../casebook.css">
+  <link rel="stylesheet" href="spatial.css">
+  <script>document.documentElement.dataset.theme = new URLSearchParams(location.search).get('theme') === 'g100' ? 'g100' : 'white';</script>
+  <script defer src="spatial.js"></script>
+</head>
+<body class="before">
+  <header class="shell"><span class="brand">Atlas</span><span class="context">Workplace planning</span></header>
+  <div class="study-label">Original composition · fictional floor plan</div>
+  <main class="workspace">
+    <div class="page-head">
+      <div>
+        <p class="eyebrow">North studio / Level 02</p>
+        <h1>Seat map</h1>
+        <p class="subhead">Select a seat to inspect its position.</p>
+      </div>
+    </div>
+    <div class="plan-layout">
+      <section class="floor" aria-label="Floor map">
+        <h2>North studio</h2>
+        <div class="floorplate">
+          <div class="windows">North windows</div>
+          <div class="desks">
+            <button type="button" aria-pressed="true" data-position="Window row, west">B-12</button>
+            <button type="button" aria-pressed="false" data-position="Window row, east">B-13</button>
+          </div>
+          <div class="aisle">Central aisle</div>
+          <div class="desks">
+            <button type="button" aria-pressed="false" data-position="Entry row, west">C-12</button>
+            <button type="button" aria-pressed="false" data-position="Entry row, east">C-13</button>
+          </div>
+          <div>South entrance</div>
+        </div>
+      </section>
+      <aside class="inspector" aria-label="Seat details">
+        <div class="muted">Selected seat</div>
+        <h2>Seat B-12</h2>
+        <dl>
+          <dt>Position</dt><dd id="seat-position">Window row, west</dd>
+          <dt>Floor</dt><dd>North studio · Level 02</dd>
+        </dl>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>
