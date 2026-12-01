@@ -1,3 +1,7 @@
+# 1.1.62 Separate hit areas for adjacent controls
+
+The standalone CSS touch-target helper reserves at least 44 CSS pixels in each dimension on the control itself. A Chromium regression clicks both horizontal edges of two neighboring buttons in left-to-right and right-to-left layouts and checks which button activated.
+
 # 1.1.61 Pointer target size and spacing
 
 The accessibility guide shows how to measure an icon button’s clickable area and apply the WCAG 2.2 spacing exception to neighboring controls. A guidance evaluation case asks reviewers to assess a padded icon button and two pairs of tightly spaced buttons.
