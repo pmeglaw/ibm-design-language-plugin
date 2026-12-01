@@ -558,6 +558,18 @@ class SiblingSnapshotTests(unittest.TestCase):
                     self.prepare(name)
                 self.assertFalse((self.root / name).exists())
 
+    def test_specialist_entrypoints_require_the_review_companion(self):
+        (self.review / "SKILL.md").unlink()
+        for name in ("typography-and-color", "seat-planner-ui-ux"):
+            with self.subTest(entrypoint=name):
+                skill = self.skills / name
+                skill.mkdir()
+                (skill / "SKILL.md").write_text("Use the companion workflows.\n")
+                packet = self.root / ("packet-" + name)
+                with self.assertRaisesRegex(ev.EvaluationError, "Missing skill dependency: review-product-experience"):
+                    ev.prepare(skill, packet, self.suite, "fixture-model", "high", [1], [])
+                self.assertFalse(packet.exists())
+
     def test_valid_markdown_destinations_remain_supported(self):
         reference = self.review / "reference (one).md"
         reference.write_text("Review reference.\n")
@@ -672,6 +684,56 @@ class SiblingSnapshotTests(unittest.TestCase):
                     ev.load_manifest(self.root / "original")
                 copied.write_bytes(original)
         self.assertEqual(ev.load_manifest(self.root / "original"), manifest)
+
+
+class PackagedEntrypointTests(unittest.TestCase):
+    def assert_packet(self, name, references):
+        script = Path(ev.__file__).resolve()
+        skills = script.parents[2]
+        # The packet must live outside the shipped skills, even when tests run from design-ui.
+        packet_parent = os.environ.get("IBM_EVAL_TEST_TMP")
+        if packet_parent:
+            Path(packet_parent).mkdir(parents=True, exist_ok=True)
+        with tempfile.TemporaryDirectory(prefix="entry-", dir=packet_parent) as tmp:
+            packet = Path(tmp) / "packet"
+            prepared = subprocess.run(
+                [sys.executable, "-B", "-X", "utf8", str(script), "prepare",
+                 "--skill-root", str(skills / name), "--suite", str(skills / "design-ui/evals-intake.json"),
+                 "--ids", "24", "--results-root", str(packet), "--model", "fixture-model", "--reasoning", "high"],
+                cwd=tmp, capture_output=True, text=True, encoding="utf-8",
+            )
+            self.assertEqual(prepared.returncode, 0, prepared.stderr)
+            manifest = ev.load_manifest(packet)
+            snapshot = packet / "snapshot"
+            for path in ("design-ui/SKILL.md", "review-product-experience/SKILL.md", *references):
+                self.assertIn(path, manifest["skill_files"], f"Missing from {name} packet: {path}")
+                self.assertEqual((snapshot / path).read_bytes(), (skills / path).read_bytes())
+            self.assertEqual({p.name for p in snapshot.iterdir()}, {name, "design-ui", "review-product-experience"})
+            entrypoint = f"{name}/SKILL.md"
+            self.assertEqual(manifest["identity"]["entrypoint_relative_path"], entrypoint)
+            self.assertEqual((snapshot / entrypoint).read_bytes(), (skills / entrypoint).read_bytes())
+            prompt = (packet / "case-24/prompt.txt").read_text(encoding="utf-8")
+            self.assertIn(str(snapshot / name), prompt)
+            self.assertIn((skills / entrypoint).read_text(encoding="utf-8-sig"), prompt)
+
+    def test_typography_and_color_references(self):
+        self.assert_packet("typography-and-color", [
+            f"design-ui/references/{ref}.md"
+            for ref in ("typography", "typeface", "tokens", "themes", "color-and-brand")
+        ])
+
+    def test_seat_planner_contract_and_companion_references(self):
+        self.assert_packet("seat-planner-ui-ux", [
+            "seat-planner-ui-ux/references/seat-planner-contract.md",
+            "design-ui/references/spatial-workspaces.md",
+            "design-ui/references/senior-workflow.md",
+            "design-ui/references/taste.md",
+        ])
+
+    def test_design_and_review_keep_the_paired_layout(self):
+        for name in ("design-ui", "review-product-experience"):
+            with self.subTest(entrypoint=name):
+                self.assert_packet(name, ["design-ui/references/taste.md"])
 
 
 if __name__ == "__main__":
