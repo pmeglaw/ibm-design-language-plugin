@@ -1,3 +1,7 @@
+# 1.1.65 Complete evaluator packets for specialist skills
+
+Preparing a typography-and-color or Seat Planner entry point now includes its complete skill tree, design-ui and review-product-experience. Relative references resolve inside the packet, and the manifest fingerprints the companions alongside the selected entry point. The evaluation guide shows how to prepare a typography case with the shipped intake suite.
+
 # 1.1.64 Button label contrast on Gray 100
 
 The standalone tertiary button uses inverse text on its hover fill. Danger ghost labels use a theme-specific danger color on transparent backgrounds. A Chromium regression checks rendered label contrast for both buttons at rest, with keyboard focus, on hover and during keyboard and pointer presses in White and Gray 100.

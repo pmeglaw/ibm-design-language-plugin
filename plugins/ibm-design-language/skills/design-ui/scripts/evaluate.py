@@ -17,7 +17,7 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import unquote, urlsplit
 
-VERSION = "3-sibling-snapshots"
+VERSION = "4-entrypoint-snapshots"
 DIMENSIONS = ("hierarchy", "layout", "typography", "color_imagery", "interaction_clarity")
 SKIP_DIRS = {".git", "__pycache__", "node_modules", ".next"}
 RESPONSE_SCHEMA = {
@@ -164,13 +164,19 @@ def context_hashes(paths: list[Path]) -> dict[str, str]:
 
 
 def snapshot_sources(skill: Path) -> tuple[Path, dict[str, Path], str]:
-    if skill.name in ("design-ui", "review-product-experience"):
-        sources = {name: skill.parent / name for name in ("design-ui", "review-product-experience")}
-        for name, source in sources.items():
-            if not (source / "SKILL.md").is_file():
-                raise EvaluationError(f"Missing skill dependency: {name}/SKILL.md")
-        return skill.parent, sources, f"{skill.name}/SKILL.md"
-    return skill, {"": skill}, "SKILL.md"
+    paired = ("design-ui", "review-product-experience")
+    if skill.name in paired:
+        names = paired
+    elif skill.name in ("typography-and-color", "seat-planner-ui-ux"):
+        names = (*paired, skill.name)
+    else:
+        return skill, {"": skill}, "SKILL.md"
+
+    sources = {name: skill.parent / name for name in names}
+    for name, source in sources.items():
+        if not (source / "SKILL.md").is_file():
+            raise EvaluationError(f"Missing skill dependency: {name}/SKILL.md")
+    return skill.parent, sources, f"{skill.name}/SKILL.md"
 
 
 def markdown_destinations(text: str) -> list[str]:
