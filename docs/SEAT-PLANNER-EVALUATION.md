@@ -1,7 +1,9 @@
 # Seat Planner behavioral evaluation (repository tooling)
 
-This bridge evaluates the ten authored scenarios in published 1.1.30 without
-editing `plugins/ibm-design-language/`, frozen releases, or any installation.
+The bridge stages ten authored scenarios from the checkout passed to the adapter.
+The original evaluation used published 1.1.30. The bridge reads the skill sources
+under `plugins/ibm-design-language/`
+and writes the evaluation bundle to a fresh external directory.
 It requires Node 24, Python 3.11+, and a working authenticated Codex CLI for
 model execution. Staging and packet preparation consume no model usage.
 
@@ -14,15 +16,18 @@ expected-outcome description are copied verbatim into explicit assertions.
 A separate activation assertion checks routing. No visual dimensions are
 scored: these are behavioral guidance cases, not rendered product evaluations.
 
-The bridge copies all three complete sibling trees from the same repository:
-`design-ui`, `review-product-experience`, and `seat-planner-ui-ux`.
+The current adapter copies the complete skill trees for
+`design-ui`, `review-product-experience`, `seat-planner-ui-ux`, and `typography-and-color`.
+
 A generated evaluation-only catalog embeds their original descriptions and
 routes to those copies. This avoids forcing Seat Planner activation for generic
 Carbon, other-product, and repository-status exclusion cases. It tests routing
 with an explicit catalog, not native host skill discovery. The root entrypoint
 is the evaluation catalog; the Seat Planner entrypoint itself remains unchanged.
-Both companions are available; the flow-review companion is required where the
-authored skill requires it.
+Seat Planner uses design-ui for a UI/UX run and review-product-experience for
+flow or cross-view reviews. The catalog also offers typography-and-color for
+requests about type or color. The October 14 results below used the earlier
+three-skill catalog.
 
 The existing evaluator snapshots and fingerprints this entire bundle, validates
 local Markdown links, freezes prompts, records model/settings/config hashes,
@@ -70,10 +75,10 @@ The initial report must show ten `not_run` cases and exit 1. Choose a model
 available to the execution account; preparation records but does not validate it.
 Do not treat a staging receipt's `not_run` field as the live execution report.
 
-The owner has authorized representative model execution for this task.
-Suggested representative IDs: 1 (review default/companions), 4 (unavailable
-browser), 6 (production protection), 7 (routing exclusion), 10 (ambiguous
-approval). Run against the prepared packet:
+The October 14 evaluation had owner authorization for representative model runs.
+For a new run, use the case IDs authorized for that evaluation. The original
+example used IDs 1 (review default/companions), 4 (unavailable browser),
+6 (production protection), 7 (routing exclusion), and 10 (ambiguous approval).
 
 ```sh
 python -B "$evaluator" run --results-root "$results" --timeout 600 --ids 1 4 6 7 10
@@ -103,12 +108,15 @@ contract and exit codes.
 inputs, same-plugin companion staging, source preservation, missing dependencies,
 fresh output and external-directory restrictions. With `SEAT_EVAL_PYTHON`
 set to the Python executable, it also invokes the real evaluator's Prepare and
-Report, checks all three snapshot entrypoints, ten unrun cases, and tamper
-rejection. This integration runs no model. Without that variable, integration
-is explicitly skipped.
+Report, checks every staged skill entrypoint in the snapshot, verifies ten
+unrun cases, and tests tamper rejection. This integration runs no model.
+Without that variable, integration is explicitly skipped.
 
 The separate Seat evaluation adapter CI workflow requires Python integration
 on Linux and Windows. Existing package and fixture gates remain unchanged.
+`tests/maintenance-references.test.cjs` compares the current inventory above
+with the entrypoints written by a fresh adapter run. It also compares the shell
+recipe’s package versions with the shell fixture lockfile.
 CI never launches Codex or treats fixture success as model behavior.
 
 ## Results recorded 2026-10-14

@@ -18,4 +18,4 @@ jobs:
           python-version: '3.14'
       - name: Adapter and real evaluator packet regressions (no model calls)
         shell: bash
-        run: SEAT_EVAL_PYTHON="$(command -v python)" node --test tests/seat-evaluation.test.cjs
+        run: SEAT_EVAL_PYTHON="$(command -v python)" node --test tests/seat-evaluation.test.cjs tests/maintenance-references.test.cjs
