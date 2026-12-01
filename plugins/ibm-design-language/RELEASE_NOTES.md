@@ -1,3 +1,7 @@
+# 1.1.66 Review seat moves with taps and keyboard
+
+The spatial review guide now tests single-pointer alternatives for authored drag operations. It walks through moving B-12 to Window with taps alone and with the keyboard from the same starting layout. A paired guidance case asks reviewers to identify the map where drag and keyboard work but taps leave the seat in place.
+
 # 1.1.65 Complete evaluator packets for specialist skills
 
 Preparing a typography-and-color or Seat Planner entry point now includes its complete skill tree, design-ui and review-product-experience. Relative references resolve inside the packet, and the manifest fingerprints the companions alongside the selected entry point. The evaluation guide shows how to prepare a typography case with the shipped intake suite.

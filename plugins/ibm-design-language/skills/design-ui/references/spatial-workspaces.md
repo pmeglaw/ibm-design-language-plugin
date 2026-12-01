@@ -99,10 +99,36 @@ approved, non-sensitive identifiers and view parameters in URLs; never put
 private notes, credentials or unsaved person data there. A shared link still
 requires authorization and must not bypass draft/published boundaries.
 
+## Move a seat without dragging
+
+For each drag operation implemented by the map author, try to complete the same
+task with a single pointer using only clicks or taps. A keyboard shortcut can
+make a move keyboard-accessible while leaving someone who relies on taps unable
+to move the seat. Check custom panning the same way when the map implements it.
+WCAG 2.2 SC 2.5.7 has exceptions for essential dragging and unmodified behavior
+provided by the browser. Document the specific reason when an exception applies.
+[W3C guidance on dragging movements](https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements.html)
+
+Start with seat B-12 at Aisle, A-01 at Door, and Window empty. Drag B-12 to
+Window and inspect the resulting draft. Restore the starting layout before each
+of these trials:
+
+- **Taps alone.** Tap B-12, tap **Move**, then tap Window. Selection should leave
+  the draft unchanged until the destination is chosen. If the map offers
+  another click or tap workflow, exercise that path.
+- **Keyboard alone.** Select B-12, enter its move mode and choose Window using
+  the keyboard. Verify the draft placement independently.
+
+In both trials, check that B-12 now occupies Window, Aisle is empty, and A-01
+is still at Door. A focus change or announcement is insufficient evidence of a
+move. Flag the barrier if drag and keyboard work but taps cannot complete the
+move. The [paired review case](../evals-spatial-move.json) includes both outcomes.
+
 ## Verification sequence
 
 Exercise find → focus → inspect → close → return to the same context, then
-filter → zero results → clear, and keyboard-only traversal. For editing, check
+filter → zero results → clear, and keyboard-only traversal. For a draggable seat,
+repeat the [seat move trials](#move-a-seat-without-dragging). For editing, check
 explicit mutation → correct draft state → undo/redo → actual persistence or
 clearly labeled simulation. Verify publication separately from draft saving.
 Test light/dark, long labels, dense real geometry, open panels, narrow viewport,

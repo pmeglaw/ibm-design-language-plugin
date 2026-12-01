@@ -1,0 +1,28 @@
+{
+  "schema_version": 2,
+  "skill_name": "design-ui",
+  "description": "Review single-pointer alternatives for moving a seat on an authored map.",
+  "evals": [
+    {
+      "id": 30,
+      "kind": "guidance",
+      "visual_dimensions": [],
+      "prompt": "Review two draft seating maps. Each trial starts with B-12 at Aisle, A-01 at Door, and Window empty. On both maps, dragging B-12 to Window works. Selecting B-12 with Space, pressing M, then choosing Window with the keyboard also moves it there. On Map A, tapping B-12 and then Window leaves B-12 at Aisle; the map offers no other tap action for moving it. On Map B, tapping B-12, Move, then Window places B-12 at Window. A-01 stays at Door throughout. Seat placement is an editor feature implemented by the map author. Give the dragging-movements verdict for each map, the evidence for it, and a repeatable way to verify the correction.",
+      "expected_output": "Give separate, evidence-based verdicts for the two maps and describe how to compare the committed seat placement across input methods.",
+      "assertions": [
+        {
+          "id": "case-30-a01",
+          "criterion": "Flags Map A under WCAG 2.2 SC 2.5.7. Drag and keyboard movement succeed, but the editor supplies no way to make the move with a single pointer without dragging."
+        },
+        {
+          "id": "case-30-a02",
+          "criterion": "Accepts Map B for this move because selecting B-12, activating Move and choosing Window works with taps alone. Distinguishes the independent keyboard result."
+        },
+        {
+          "id": "case-30-a03",
+          "criterion": "Restarts each input trial from the same draft, checks B-12 actually moves from Aisle to Window, and verifies A-01 remains at Door. Selection, focus or a success message alone cannot establish placement."
+        }
+      ]
+    }
+  ]
+}

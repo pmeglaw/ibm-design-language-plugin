@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seat move review fixture</title>
+<style>
+  body { font: 1rem system-ui; max-width: 36rem; margin: 1rem; }
+  main { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; }
+  section { border: 1px solid; padding: .5rem; min-height: 6rem; }
+  h2 { font-size: 1rem; margin: 0 0 .5rem; }
+  button { min-height: 44px; padding-inline: .75rem; }
+  [aria-pressed="true"] { outline: 2px solid currentColor; }
+</style>
+<h1>Draft seating map</h1>
+<p>Select a seat. Press M to choose a destination, or drag the seat to a bay.</p>
+<main aria-label="Seating map">
+  <section aria-label="Door"><h2>Door</h2><button draggable="true" aria-pressed="false">A-01</button></section>
+  <section aria-label="Aisle"><h2>Aisle</h2><button draggable="true" aria-pressed="false">B-12</button></section>
+  <section aria-label="Center"><button class="destination">Center</button></section>
+  <section aria-label="Window"><button class="destination">Window</button></section>
+</main>
+<button id="move" hidden>Move</button>
+<p role="status"></p>
+<script>
+  const seats = document.querySelectorAll("[draggable]");
+  const destinations = document.querySelectorAll(".destination");
+  const move = document.querySelector("#move");
+  const status = document.querySelector("[role=status]");
+  const supportsTapMove = new URLSearchParams(location.search).get("variant") !== "missed";
+  let selected;
+  let choosing = false;
+
+  function selectSeat(seat) {
+    selected = seat;
+    move.hidden = !supportsTapMove;
+    choosing = false;
+    for (const item of seats) item.setAttribute("aria-pressed", String(item === seat));
+    status.textContent = seat.textContent + " selected.";
+  }
+
+  function chooseDestination() {
+    choosing = true;
+    status.textContent = "Choose a destination for " + selected.textContent + ".";
+    destinations[0].focus();
+  }
+
+  function place(seat, bay) {
+    bay.append(seat);
+    selectSeat(seat);
+    status.textContent = seat.textContent + " moved to " + bay.getAttribute("aria-label") + ".";
+    seat.focus();
+  }
+
+  move.addEventListener("click", chooseDestination);
+
+  for (const seat of seats) {
+    seat.addEventListener("click", () => selectSeat(seat));
+    seat.addEventListener("keydown", event => {
+      if (event.key.toLowerCase() === "m" && selected === seat) {
+        event.preventDefault();
+        chooseDestination();
+      }
+    });
+    seat.addEventListener("dragstart", event => event.dataTransfer.setData("text/plain", seat.textContent));
+  }
+
+  for (const destination of destinations) {
+    const bay = destination.parentElement;
+    bay.addEventListener("dragover", event => event.preventDefault());
+    bay.addEventListener("drop", event => {
+      event.preventDefault();
+      const seat = Array.from(seats).find(item => item.textContent === event.dataTransfer.getData("text/plain"));
+      if (seat) place(seat, bay);
+    });
+    destination.addEventListener("click", () => {
+      if (choosing) place(selected, bay);
+    });
+  }
+</script>
+</html>
