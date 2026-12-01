@@ -7,14 +7,14 @@ installation's identity and unrelated configuration.
 
 ## Release identity
 
-- Version: `1.1.66`
-- Immutable tag: `v1.1.66`
-- `plugin.zip` SHA-256: `457000e7a52fb8bc13e6160ec6006aac65348bdfce74c9fcb918d9e91ec89293`
-- Manifest: `releases/1.1.66/files.json`
-- Release commit: `ad39e992e82645c34ea1dae0ed52176f5b7ccb71`; confirm the immutable tag with the command below.
-- Publication: [GitHub release](https://github.com/pmeglaw/ibm-design-language-plugin/releases/tag/v1.1.66)
+- Version: `1.1.67`
+- Immutable tag: `v1.1.67`
+- `plugin.zip` SHA-256: `96070c1742827c749089f2d87995a2be1b9116cbf304c333e267071a24a234be`
+- Manifest: `releases/1.1.67/files.json`
+- Release commit: `3a4e4acf465107f3e73063464fe6e130952f5f6b`; confirm the immutable tag with the command below.
+- Publication: [GitHub release](https://github.com/pmeglaw/ibm-design-language-plugin/releases/tag/v1.1.67)
 
-Fetch the published tag and confirm the release commit with `git rev-parse 'v1.1.66^{commit}'`. For downloaded-asset verification see the [publication receipt](RELEASE-1.1.66-PUBLICATION-2026-12-01.md); for account and installed-file parity, enabled state and bounded discovery see the [installation receipt](INSTALLATION-1.1.66-VERIFICATION-2026-12-01.md).
+Fetch the published tag and confirm the release commit with `git rev-parse 'v1.1.67^{commit}'`. For downloaded-asset verification see the [publication receipt](RELEASE-1.1.67-PUBLICATION-2026-12-01.md); for account and installed-file parity, enabled state and bounded discovery see the [installation receipt](INSTALLATION-1.1.67-VERIFICATION-2026-12-01.md).
 
 ## Restore and verify
 
@@ -26,12 +26,14 @@ instead; do not recreate the removed `jp-personal` duplicate.
 2. Run `python -B scripts/verify.py` from the matching repository checkout. All checks must pass.
 3. Inspect `codex plugin marketplace list --json`. Preserve the existing `jp-personal` identity and unrelated entries. The owner directed local/published synchronization on 2026-09-25; follow the scoped authorization and completion checks in [Maintaining releases](RELEASING.md).
 4. For an existing personal `git-subdir` entry, preserve the repository URL and `./plugins/ibm-design-language` path and advance only its immutable SHA to the reviewed release commit. On a fresh setup, use `codex plugin marketplace add https://github.com/pmeglaw/ibm-design-language-plugin.git --ref RELEASE_COMMIT --json`, substituting that full commit.
-5. Run `codex plugin add ibm-design-language@jp-personal --json`. Confirm version and enabled state with `codex plugin list --marketplace jp-personal --json`. Compare the returned installation directory to `releases/1.1.66/files.json`.
+5. Run `codex plugin add ibm-design-language@jp-personal --json`. Confirm version and enabled state with `codex plugin list --marketplace jp-personal --json`. Compare the returned installation directory to `releases/1.1.67/files.json`.
 6. Verify fresh discovery with app-server `skills/list`, using `forceReload: true` and the intended workspace. Expect enabled `ibm-design-language:design-ui`, `ibm-design-language:review-product-experience`, `ibm-design-language:seat-planner-ui-ux`, and `ibm-design-language:typography-and-color` entries with pluginId `ibm-design-language@jp-personal` and the installed version's path. Follow [bounded discovery readiness](#bounded-discovery-readiness) before declaring discovery complete or unavailable. Preserve obsolete standalone copies and deliberately vendored project skills; do not remove them as an automatic cleanup. Use the refreshed skill on the next turn.
 
 ## Uploaded account installations
 
-The published package is **1.1.66**. See the [publication](RELEASE-1.1.66-PUBLICATION-2026-12-01.md) and [installation](INSTALLATION-1.1.66-VERIFICATION-2026-12-01.md) receipts.
+The published package is **1.1.67**. See the [publication](RELEASE-1.1.67-PUBLICATION-2026-12-01.md) and [installation](INSTALLATION-1.1.67-VERIFICATION-2026-12-01.md) receipts.
+
+At its verification, the published package was **1.1.66**. See the [publication](RELEASE-1.1.66-PUBLICATION-2026-12-01.md) and [installation](INSTALLATION-1.1.66-VERIFICATION-2026-12-01.md) receipts.
 
 At its verification, the published package was **1.1.65**. See the [publication](RELEASE-1.1.65-PUBLICATION-2026-12-01.md) and [installation](INSTALLATION-1.1.65-VERIFICATION-2026-12-01.md) receipts.
 
