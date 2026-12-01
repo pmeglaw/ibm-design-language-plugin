@@ -450,13 +450,13 @@ fieldset.cds-form-item { border: 0; padding: 0; margin: 0; }
    -------------------------------------------------------------------------- */
 .cds-modal-overlay { position: fixed; inset: 0; z-index: 8500; display: none; align-items: center; justify-content: center; background: var(--cds-overlay); }
 [data-modal] .cds-modal-overlay { display: flex; }
-.cds-modal { width: 100%; max-width: 640px; display: flex; flex-direction: column; background: var(--cds-layer-02); }
-.cds-modal-header { padding: var(--cds-spacing-05) var(--cds-spacing-05) 0; }
+.cds-modal { width: 100%; max-width: 640px; max-block-size: 100%; display: flex; flex-direction: column; background: var(--cds-layer-02); }
+.cds-modal-header { flex-shrink: 0; padding: var(--cds-spacing-05) var(--cds-spacing-05) 0; }
 .cds-modal-eyebrow { font: 400 12px/16px var(--cds-font-sans); letter-spacing: .32px; color: var(--cds-text-secondary); margin-bottom: var(--cds-spacing-02); }
 .cds-modal-header h2 { font: 400 20px/28px var(--cds-font-sans); padding-right: 20%; }
-.cds-modal-body { padding: var(--cds-spacing-05) 20% var(--cds-spacing-09) var(--cds-spacing-05); color: var(--cds-text-secondary); }
+.cds-modal-body { min-block-size: 0; overflow-y: auto; padding: var(--cds-spacing-05) 20% var(--cds-spacing-09) var(--cds-spacing-05); color: var(--cds-text-secondary); }
 .cds-modal-body ul { margin: var(--cds-spacing-03) 0 0; padding-left: var(--cds-spacing-05); }
-.cds-modal-footer { display: flex; height: var(--cds-size-xl); }
+.cds-modal-footer { display: flex; flex-shrink: 0; height: var(--cds-size-xl); }
 .cds-modal-footer .cds-btn { flex: 1 1 50%; height: 100%; min-width: 0; }
 
 /* -----------------------------------------------------------------------------
